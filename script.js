@@ -53,6 +53,7 @@ themeToggle.addEventListener("click", () => {
   updateThemeLabel(next);
 });
 
+
 // Reveal sections on scroll
 const observer = new IntersectionObserver(
   (entries) => {
