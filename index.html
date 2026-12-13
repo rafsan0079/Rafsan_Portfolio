@@ -1,191 +1,655 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Rafsan Alam — Portfolio</title>
-  <meta name="description" content="Portfolio of Rafsan Alam, developer and designer." />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&family=Nunito:wght@400;600;700&family=Patrick+Hand&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css" />
-  <script>
-    // Always start in the light theme; clear any choice saved by older versions.
-    document.documentElement.setAttribute("data-theme", "light");
-    try { localStorage.removeItem("theme"); } catch (e) {}
-  </script>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Rafsan Alam</title>
+<meta name="description" content="Rafsan Alam — CSE student at SUST and backend developer. Projects, interests and contact." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Source+Serif+4:ital,wght@0,400;0,600;0,700;1,400&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --bg: #1b1612;
+    --bg-2: #231d18;
+    --line: #3a3029;
+    --text: #e9e1d6;
+    --body: #d6ccc0;
+    --muted: #a3968a;
+    --accent: #e0913f;
+    --accent-soft: rgba(224, 145, 63, 0.14);
+    --serif: "Source Serif 4", Georgia, serif;
+    --display: "Fraunces", Georgia, serif;
+    --mono: "JetBrains Mono", ui-monospace, monospace;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background:
+      linear-gradient(180deg, rgba(224,145,63,.09) 0%, transparent 45%, rgba(0,0,0,.45) 100%),
+      repeating-linear-gradient(90deg, rgba(255,255,255,0.012) 0 2px, transparent 2px 12px),
+      var(--bg);
+    color: var(--text);
+    font: 18px/1.7 var(--serif);
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: inherit; }
+  ::selection { background: var(--accent); color: var(--bg); }
+
+  /* Nav */
+  header {
+    position: sticky; top: 0; z-index: 10;
+    height: 76px; display: flex; align-items: center;
+    background: #17100d;
+    border-bottom: 1px solid rgba(224, 145, 63, 0.45);
+  }
+  nav {
+    width: 100%; max-width: 1040px; margin: 0 auto; padding: 0 24px;
+    display: flex; align-items: center; gap: 18px;
+  }
+  nav a {
+    font: 400 17px/1.6 var(--serif);
+    color: #b59985; text-decoration: none;
+    padding: 9px 14px; border-radius: 10px;
+    transition: color .15s, background .15s;
+  }
+  nav a:first-child { margin-left: -14px; }
+  nav a:hover { color: var(--text); }
+  nav a[aria-current="page"] { color: #fff4e9; background: var(--accent-soft); }
+  @media (max-width: 520px) {
+    nav { gap: 6px; justify-content: center; }
+    nav a:first-child { margin-left: 0; }
+  }
+
+  /* Layout */
+  main { max-width: 1040px; margin: 0 auto; padding: 56px 24px 96px; }
+  .page { display: none; animation: fade .35s ease; scroll-margin-top: 80px; }
+  .page.active { display: block; }
+  @keyframes fade { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+
+  .grid { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 64px; }
+  @media (max-width: 860px) { .grid { grid-template-columns: 1fr; gap: 48px; } }
+
+  /* Hero */
+  .hero { display: flex; gap: 24px; align-items: center; margin-bottom: 28px; }
+  .avatar {
+    flex: none; width: 104px; height: 104px; border-radius: 50%;
+    object-fit: cover; object-position: 50% 35%;
+    border: 2px solid rgba(224,145,63,.55);
+    box-shadow: 0 0 0 6px var(--accent-soft);
+  }
+  h1 { font: 700 clamp(40px, 6vw, 58px)/1.02 var(--display); margin: 0; letter-spacing: -0.01em; }
+  .role { color: var(--accent); font-weight: 700; margin-top: 6px; font-size: 18px; letter-spacing: .01em; }
+  .tagline { font-size: 20px; margin: 0 0 16px; }
+  .intro strong { color: var(--text); font-weight: 600; }
+  .intro p { color: var(--body); margin: 0 0 16px; }
+
+  .label {
+    font: 500 12px var(--mono); letter-spacing: .14em; text-transform: uppercase;
+    color: var(--accent); margin: 44px 0 16px;
+  }
+  .aside .label { margin-top: 0; padding-bottom: 10px; border-bottom: 1px solid var(--line); }
+  .aside section + section { margin-top: 36px; }
+
+  /* Recent work list */
+  .building { list-style: none; margin: 0; padding: 0; }
+  .building li { display: grid; grid-template-columns: 170px 1fr; gap: 16px; padding: 6px 0; }
+  .building .name { color: var(--accent); font-weight: 600; text-decoration: none; }
+  .building .name::before { content: "— "; }
+  .building a.name:hover { text-decoration: underline; }
+  .building .desc { color: var(--body); }
+  @media (max-width: 520px) { .building li { grid-template-columns: 1fr; gap: 0; padding: 8px 0; } }
+  .more { display: inline-block; margin-top: 12px; color: var(--muted); font-size: 15px; text-decoration: none; }
+  .more:hover { color: var(--accent); }
+
+  /* Sidebar lists */
+  .dots { list-style: none; margin: 0; padding: 0; }
+  .dots li { padding: 6px 0 6px 18px; position: relative; color: var(--body); }
+  .dots li::before { content: "◇"; position: absolute; left: 0; top: 7px; color: var(--muted); font-size: 12px; }
+  .dots.star li::before { content: "★"; color: var(--accent); }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; }
+  .place { color: var(--body); }
+
+  /* Cards */
+  .page-head h2 { font: 700 40px/1.1 var(--display); margin: 0 0 8px; }
+  .page-head p { color: var(--muted); margin: 0 0 36px; }
+  .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 18px; }
+  .card {
+    background: var(--bg-2); border: 1px solid var(--line); border-radius: 10px;
+    padding: 22px; text-decoration: none; display: flex; flex-direction: column; gap: 8px;
+    transition: border-color .15s, transform .15s;
+  }
+  a.card:hover { border-color: var(--accent); transform: translateY(-2px); }
+  .card-top { display: flex; justify-content: space-between; align-items: center; }
+  .card-top .arrow { color: var(--muted); transition: color .15s; }
+  a.card:hover .arrow { color: var(--accent); }
+  .card h3 { font: 600 21px var(--display); margin: 0; }
+  .card p { margin: 0; color: #cfc4b7; font-size: 16px; }
+  .tags { display: flex; gap: 6px; flex-wrap: wrap; margin-top: auto; padding-top: 8px; }
+  .tag { font: 500 11px var(--mono); color: var(--accent); background: var(--accent-soft); padding: 3px 8px; border-radius: 4px; }
+  .status { font: 500 11px var(--mono); color: var(--muted); text-transform: uppercase; letter-spacing: .1em; }
+
+  /* Contact */
+  .contact-lines { list-style: none; padding: 0; margin: 0 0 28px; }
+  .contact-lines li { padding: 4px 0; color: var(--body); }
+  .contact-lines span { display: inline-block; width: 92px; font: 500 12px var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+  .contact-lines a { color: var(--accent); text-decoration: none; }
+  .contact-lines a:hover { text-decoration: underline; }
+  .links { display: flex; gap: 12px; flex-wrap: wrap; }
+  .links a {
+    text-decoration: none; padding: 10px 18px; border: 1px solid var(--line); border-radius: 8px;
+    background: var(--bg-2); transition: border-color .15s, color .15s;
+  }
+  .links a:hover { border-color: var(--accent); color: var(--accent); }
+
+  footer { border-top: 1px solid var(--line); color: var(--muted); font-size: 16px; }
+  .footer-inner {
+    max-width: 1040px; margin: 0 auto; padding: 26px 24px;
+    display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap;
+  }
+  .footer-links { display: flex; gap: 22px; }
+  .footer-links a { color: var(--muted); text-decoration: none; transition: color .15s; }
+  .footer-links a:hover { color: var(--accent); }
+
+  /* Blog */
+  .posts { list-style: none; margin: 0; padding: 0; max-width: 760px; }
+  .posts li { border-bottom: 1px solid var(--line); }
+  .posts a { display: flex; justify-content: space-between; gap: 20px; padding: 18px 0; text-decoration: none; }
+  .posts a:hover .pt { color: var(--accent); }
+  .posts .pt { font: 600 20px/1.35 var(--display); transition: color .15s; }
+  .posts .ps { display: block; color: var(--muted); font-size: 16px; margin-top: 4px; }
+  .posts .pd { font: 500 13px var(--mono); color: var(--muted); white-space: nowrap; padding-top: 5px; }
+  .empty {
+    max-width: 760px; padding: 28px; border: 1px dashed var(--line); border-radius: 10px;
+    color: var(--body); background: var(--bg-2);
+  }
+  .empty .label { margin: 0 0 8px; }
+  .empty p { margin: 0; }
+
+  .orbit { width: 64px; height: 64px; margin: 36px 0 0; opacity: .8; }
+
+  /* Packet-on-a-wire scroll progress */
+  .wire {
+    --p: 0;
+    position: fixed; left: 30px; top: 104px; bottom: 36px; width: 2px; z-index: 5;
+    background: repeating-linear-gradient(to bottom, rgba(224,145,63,.32) 0 5px, transparent 5px 11px);
+    pointer-events: none;
+  }
+  .wire::before, .wire-end {
+    content: ""; position: absolute; left: 50%; width: 8px; height: 8px;
+    transform: translate(-50%, -50%); border-radius: 50%;
+    border: 1.5px solid rgba(224,145,63,.6); background: var(--bg);
+  }
+  .wire::before { top: 0; }
+  .wire-end { top: 100%; transition: background .2s, box-shadow .2s; }
+  .wire-trail {
+    position: absolute; left: 0; top: 0; width: 2px;
+    height: calc(var(--p) * 100%);
+    background: var(--accent);
+    box-shadow: 0 0 6px rgba(224,145,63,.6);
+  }
+  .packet {
+    position: absolute; left: 50%; top: calc(var(--p) * 100%);
+    width: 10px; height: 10px; border-radius: 2px;
+    transform: translate(-50%, -50%) rotate(45deg);
+    background: var(--accent);
+    box-shadow: 0 0 12px 3px rgba(224,145,63,.55);
+    animation: pulse 1.6s ease-in-out infinite;
+  }
+  @keyframes pulse { 50% { box-shadow: 0 0 4px 1px rgba(224,145,63,.35); } }
+  @property --p { syntax: "<number>"; inherits: true; initial-value: 0; }
+  .wire.auto { transition: --p 1.2s ease-in; }
+  .wire.arrived .wire-end { background: var(--accent); box-shadow: 0 0 10px 2px rgba(224,145,63,.5); }
+  .wire.arrived .packet { opacity: 0; }
+  @media (max-width: 1150px) { .wire { display: none; } }
+  @media (prefers-reduced-motion: reduce) { .packet { animation: none; } .wire.auto { transition: none; } }
+
+  /* Server-rack scene above the footer (footer's top border is the floor) */
+  .floor { position: relative; height: 170px; margin-top: 16px; overflow: hidden; }
+  .floor-inner {
+    position: relative; height: 100%; max-width: 1040px; margin: 0 auto; padding: 0 24px;
+    display: flex; align-items: flex-end; gap: 44px;
+  }
+  .cable {
+    position: absolute; bottom: 10px; height: 0; width: 0;
+    border-top: 2px dashed rgba(224,145,63,.35);
+  }
+  .cable::after {
+    content: ""; position: absolute; left: 0; top: -2px; height: 2px; width: 0;
+    background: var(--accent); box-shadow: 0 0 6px rgba(224,145,63,.6);
+  }
+  .floor-packet {
+    position: absolute; bottom: 11px; left: var(--from, 0px); width: 10px; height: 10px; border-radius: 2px;
+    transform: translate(-50%, 50%) rotate(45deg); opacity: 0;
+    background: var(--accent); box-shadow: 0 0 12px 3px rgba(224,145,63,.55);
+  }
+  .rack {
+    flex: none; position: relative; width: 78px; height: 122px; padding: 8px 7px;
+    display: flex; flex-direction: column; gap: 6px;
+    background: #231d18; border: 1px solid #5a4636; border-bottom: 0; border-radius: 4px 4px 0 0;
+  }
+  .rack::before { /* network port */
+    content: ""; position: absolute; left: -4px; bottom: 7px; width: 6px; height: 8px;
+    background: #3a3029; border: 1px solid #5a4636; border-radius: 1px;
+  }
+  .unit {
+    height: 22px; display: flex; align-items: center; justify-content: space-between; padding: 0 6px;
+    background: #2b231d; border: 1px solid var(--line); border-radius: 2px;
+  }
+  .vents { width: 30px; height: 8px; background: repeating-linear-gradient(90deg, #4a3c31 0 2px, transparent 2px 5px); }
+  .led { width: 6px; height: 6px; border-radius: 50%; background: var(--accent); opacity: .18; }
+  .fan {
+    width: 16px; height: 16px; border-radius: 50%; border: 1px solid #a3968a; position: relative;
+    animation: spin 2.4s linear infinite;
+  }
+  .fan::before, .fan::after { content: ""; position: absolute; left: 50%; top: 50%; background: #a3968a; transform: translate(-50%, -50%); }
+  .fan::before { width: 10px; height: 1px; }
+  .fan::after { width: 1px; height: 10px; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .term {
+    flex: 0 1 380px; min-width: 0; height: 104px; padding: 8px 14px 0;
+    background: #17100d; border: 1px solid var(--line); border-bottom: 0; border-radius: 8px 8px 0 0;
+    font: 500 13px/1.75 var(--mono); color: var(--muted);
+  }
+  .term-dots { display: flex; gap: 5px; margin-bottom: 4px; }
+  .term-dots i { width: 7px; height: 7px; border-radius: 50%; background: #3a3029; }
+  .typed { display: inline-block; vertical-align: bottom; overflow: hidden; white-space: nowrap; width: 0; }
+  .cursor { display: inline-block; width: 7px; height: 14px; vertical-align: -2px; background: var(--accent); animation: caret 1s steps(1) infinite; }
+  @keyframes caret { 50% { opacity: 0; } }
+  .t2 { color: var(--accent); opacity: 0; }
+  .t3 { font: italic 14px/1.4 var(--serif); color: var(--body); opacity: 0; }
+
+  /* Router + labels for the full-width network */
+  .router {
+    flex: none; position: relative; width: 64px; height: 26px;
+    display: flex; align-items: center; justify-content: center; gap: 7px;
+    background: #231d18; border: 1px solid #5a4636; border-bottom: 0; border-radius: 3px 3px 0 0;
+  }
+  .router::before, .router::after {
+    content: ""; position: absolute; top: -19px; width: 2px; height: 18px; background: #a3968a; border-radius: 1px;
+  }
+  .router::before { left: 11px; transform: rotate(-12deg); transform-origin: bottom; }
+  .router::after { right: 11px; transform: rotate(12deg); transform-origin: bottom; }
+  .router .led { width: 5px; height: 5px; }
+  .node-label {
+    position: absolute; left: 50%; top: -22px; transform: translateX(-50%);
+    font: 500 10px var(--mono); letter-spacing: .1em; color: var(--muted); white-space: nowrap;
+  }
+  .router .node-label { top: -40px; }
+  .floor-inner { justify-content: space-between; }
+
+  /* Timeline (3.6s): wire → web-01 (0–0.9s) · terminal (1.2–2.6s) · web-01 → gateway → db-01 (2.34–3.6s) */
+  .floor.live .floor-packet { animation: ride 3.6s forwards; }
+  .floor.live .cable::after { animation: fill 3.6s forwards; }
+  .floor.live .led { animation: led-on .25s ease forwards, flicker 2.2s ease-in-out infinite; }
+  .floor.live #rack .unit:nth-child(1) .led { animation-delay: .9s, 1.6s; }
+  .floor.live #rack .unit:nth-child(2) .led { animation-delay: 1.05s, 2.3s; }
+  .floor.live #rack .unit:nth-child(3) .led { animation-delay: 1.2s, 1.9s; }
+  .floor.live .router .led { animation-delay: var(--t-router), calc(var(--t-router) + .3s); animation-duration: .2s, 1.1s; }
+  .floor.live .router .led:nth-child(2) { animation-delay: calc(var(--t-router) + .08s), calc(var(--t-router) + .7s); }
+  .floor.live .router .led:nth-child(3) { animation-delay: calc(var(--t-router) + .16s), calc(var(--t-router) + .5s); }
+  .floor.live #rack2 .unit:nth-child(1) .led { animation-delay: 3.6s, 4.2s; }
+  .floor.live #rack2 .unit:nth-child(2) .led { animation-delay: 3.75s, 5s; }
+  .floor.live #rack2 .unit:nth-child(3) .led { animation-delay: 3.9s, 4.6s; }
+  .floor.live .fan { animation-duration: .45s; }
+  .floor.live .typed { animation: type .8s steps(15) 1.2s forwards; }
+  .floor.live .t2 { animation: show .3s ease 2.15s forwards; }
+  .floor.live .t3 { animation: show .6s ease 2.6s forwards; }
+  @keyframes ride {
+    0%   { left: var(--from); opacity: 1; animation-timing-function: ease-in; }
+    24%  { opacity: 1; }
+    25%  { left: var(--r1); opacity: 0; }
+    64%  { left: var(--r1); opacity: 0; }
+    65%  { left: var(--r1out); opacity: var(--leg2); animation-timing-function: linear; }
+    97%  { opacity: var(--leg2); }
+    100% { left: var(--to); opacity: 0; }
+  }
+  @keyframes fill {
+    0%   { width: 0; animation-timing-function: ease-in; }
+    25%  { width: var(--mid); }
+    65%  { width: var(--mid); animation-timing-function: linear; }
+    100% { width: 100%; }
+  }
+  @media (max-width: 760px) {
+    .router, #rack2 { display: none; }
+    .floor-inner { justify-content: flex-start; }
+  }
+  @keyframes led-on { from { opacity: .18; } to { opacity: 1; box-shadow: 0 0 8px rgba(224,145,63,.8); } }
+  @keyframes flicker { 0%, 100% { opacity: 1; } 47% { opacity: 1; } 50% { opacity: .35; } 53% { opacity: 1; } }
+  @keyframes type { to { width: 15ch; } }
+  @keyframes show { to { opacity: 1; } }
+
+  @media (max-width: 600px) {
+    .floor-inner { gap: 22px; }
+    .term { font-size: 12px; height: 118px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .floor *, .floor.live * { animation-duration: .01s !important; animation-delay: 0s !important; }
+    .fan, .cursor, .floor.live .led { animation-iteration-count: 1 !important; }
+  }
+
+  /* IICT building line art: fixed in the lower right, behind everything */
+  main, .floor, footer { position: relative; z-index: 1; }
+  .campus {
+    position: fixed; z-index: 0; bottom: 0; right: max(0px, calc(50% - 640px));
+    height: 82vh; width: auto; aspect-ratio: 480 / 640; opacity: .15; pointer-events: none;
+    -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 35%);
+    mask-image: linear-gradient(to bottom, transparent 0%, #000 35%);
+  }
+  @media (max-width: 760px) { .campus { height: 60vh; opacity: .1; } }
+</style>
 </head>
 <body>
-  <div class="bg-blobs" aria-hidden="true"><span></span><span></span><span></span></div>
-  <header class="site-header">
-    <nav class="nav container">
-      <a href="#top" class="logo"><span class="logo-name">Rafsan’s</span><span class="logo-tag">Portfolio</span></a>
-      <div class="nav-right">
-        <ul class="nav-links" id="nav-links">
-          <li><a href="#about">About</a></li>
-          <li><a href="#projects">Projects</a></li>
-          <li><a href="#skills">Skills</a></li>
-          <li><a href="#contact" class="nav-note">Contact ✉</a></li>
-        </ul>
-        <button class="theme-toggle" id="theme-toggle" aria-label="Switch to dark mode">
-          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
-          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
-        </button>
-        <button class="nav-toggle" aria-label="Toggle menu" aria-expanded="false" aria-controls="nav-links">
-          <span></span><span></span><span></span>
-        </button>
-      </div>
-    </nav>
-  </header>
 
-  <main id="top">
-    <!-- Hero -->
-    <section class="hero container">
-      <p class="eyebrow">Hi, I'm</p>
-      <h1>Rafsan Alam.</h1>
-      <h2>I build things for the web.</h2>
-      <p class="lead">
-        I'm a Computer Science &amp; Engineering student at Shahjalal University
-        of Science and Technology (SUST), and a passionate problem solver and
-        backend developer who loves building reliable, efficient systems.
-        Currently open to new opportunities and collaborations.
-      </p>
-      <div class="hero-actions">
-        <a href="#projects" class="btn">View my work</a>
-        <a href="#contact" class="btn btn-outline">Get in touch</a>
-      </div>
-    </section>
+<img class="campus" src="images/iict-campus.svg" alt="" aria-hidden="true" />
 
-    <!-- About -->
-    <section id="about" class="section container reveal">
-      <h3 class="section-title"><span>01.</span> About Me</h3>
-      <div class="about-grid">
-        <div class="about-text">
-          <p>
-            Hello! I enjoy building things that live on the internet. My journey
-            in programming started years ago, and since then, I’ve explored
-            different areas of technology.
-          </p>
-          <p>
-            My current interests include cybersecurity, networking, and backend
-            development. I enjoy learning how systems work behind the scenes,
-            exploring security challenges, and building reliable applications.
-          </p>
-          <p>
-            When I’m away from my computer, you’ll find me traveling, watching
-            movies, or exploring new things.
-          </p>
-        </div>
-        
-    </section>
+<div class="wire" id="wire" aria-hidden="true">
+  <div class="wire-trail"></div>
+  <div class="packet"></div>
+  <div class="wire-end"></div>
+</div>
 
-    <!-- Projects -->
-    <section id="projects" class="section container reveal">
-      <h3 class="section-title"><span>02.</span> Projects</h3>
-      <div class="project-grid">
-        <article class="card">
-          <div class="card-top">
-            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><rect x="5" y="2.5" width="14" height="19" rx="2"/><path d="M8 6.5h8M8 11h.01M12 11h.01M16 11h.01M8 14.5h.01M12 14.5h.01M16 14.5h.01M8 18h.01M12 18h.01M16 18h.01"/></svg>
-            <a href="https://github.com/rafsan0079/Calculator" class="card-link" target="_blank" rel="noopener" aria-label="View Calculator on GitHub">↗</a>
-          </div>
-          <h4>Calculator</h4>
-          <p>A native macOS calculator with a photo background, frosted-glass buttons, a live equation line and full keyboard support.</p>
-          <ul class="tags"><li>Swift</li><li>SwiftUI</li><li>macOS</li></ul>
-        </article>
-        <article class="card">
-          <div class="card-top">
-            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><rect x="3" y="4" width="18" height="7" rx="1.5"/><rect x="3" y="13" width="18" height="7" rx="1.5"/><path d="M7 7.5h.01M7 16.5h.01"/></svg>
-            <a href="https://github.com/rafsan0079/BACKEND_1" class="card-link" target="_blank" rel="noopener" aria-label="View backend project on GitHub">↗</a>
-          </div>
-          <h4>Todo App Backend</h4>
-          <p>A REST API for a todo app with user sign-up and login, hashed passwords, JWT-protected routes and a SQL database.</p>
-          <ul class="tags"><li>Node.js</li><li>Express</li><li>JWT</li><li>SQLite</li></ul>
-        </article>
-        <article class="card">
-          <div class="card-top">
-            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
-            <a href="#" class="card-link" aria-label="View project">↗</a>
-          </div>
-          <h4>Task Manager App</h4>
-          <p>A minimalist productivity app with drag-and-drop boards, dark mode, and offline support.</p>
-          <ul class="tags"><li>React</li><li>TypeScript</li><li>IndexedDB</li></ul>
-        </article>
-        <article class="card">
-          <div class="card-top">
-            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
-            <a href="#" class="card-link" aria-label="View project">↗</a>
-          </div>
-          <h4>Weather Dashboard</h4>
-          <p>Real-time forecasts with interactive charts and location search, built on a public weather API.</p>
-          <ul class="tags"><li>JavaScript</li><li>Chart.js</li><li>REST API</li></ul>
-        </article>
-        <article class="card">
-          <div class="card-top">
-            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
-            <a href="#" class="card-link" aria-label="View project">↗</a>
-          </div>
-          <h4>E-commerce Storefront</h4>
-          <p>A responsive online shop with cart, checkout flow, and a lightweight headless CMS.</p>
-          <ul class="tags"><li>Next.js</li><li>Node</li><li>Stripe</li></ul>
-        </article>
-      </div>
-    </section>
+<header>
+  <nav id="nav" aria-label="Main navigation"></nav>
+</header>
 
-    <!-- Skills -->
-    <section id="skills" class="section container reveal">
-      <h3 class="section-title"><span>03.</span> Skills</h3>
-      <ul class="skills">
-        <li>HTML</li><li>CSS</li><li>JavaScript</li><li>TypeScript</li>
-        <li>React</li><li>Node.js</li><li>Python</li><li>SQL</li>
-        <li>Git</li><li>Figma</li><li>Accessibility</li><li>Responsive Design</li>
-      </ul>
-    </section>
-
-    <!-- Contact -->
-    <section id="contact" class="section container reveal">
-      <h3 class="section-title"><span>04.</span> Contact</h3>
-      <div class="contact-grid">
-        <div class="contact-info">
-          <h4>Let's work together</h4>
-          <p>
-            Have a project in mind or just want to say hi? Fill out the form and
-            I'll get back to you as soon as I can.
-          </p>
-          <ul class="contact-list">
-            <li><span>Email</span><a href="mailto:rafsanalam09@gmail.com">rafsanalam09@gmail.com</a></li>
-            <li><span>Location</span>Sylhet, Bangladesh</li>
-          </ul>
-          <div class="socials">
-            <a href="https://github.com/rafsan0079" target="_blank" rel="noopener">GitHub</a>
-            <a href="https://www.linkedin.com/in/rafsan-alam-4b5428221/" target="_blank" rel="noopener">LinkedIn</a>
-            <a href="https://www.facebook.com/rafsan.alam.31/" target="_blank" rel="noopener">Facebook</a>
+<main>
+  <!-- HOME -->
+  <section class="page" id="home" aria-label="Introduction">
+    <div class="grid">
+      <article>
+        <div class="hero">
+          <img class="avatar" id="avatar" alt="" />
+          <div>
+            <h1 id="name"></h1>
+            <div class="role" id="role"></div>
           </div>
         </div>
+        <p class="tagline" id="tagline"></p>
+        <div class="intro" id="intro"></div>
 
-        <form class="contact-form" id="contact-form" novalidate>
-          <div class="field">
-            <label for="name">Name</label>
-            <input type="text" id="name" name="name" placeholder="Jane Doe" required />
-          </div>
-          <div class="field">
-            <label for="email">Email</label>
-            <input type="email" id="email" name="email" placeholder="jane@example.com" required />
-          </div>
-          <div class="field">
-            <label for="message">Message</label>
-            <textarea id="message" name="message" rows="5" placeholder="Tell me about your project..." required></textarea>
-          </div>
-          <button type="submit" class="btn btn-full">Send Message</button>
-          <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
-        </form>
-      </div>
-    </section>
-  </main>
+        <div class="label">Recently Building</div>
+        <ul class="building" id="building"></ul>
+        <a class="more" href="#projects">All projects →</a>
 
-  <footer class="site-footer">
-    <p>© <span id="year"></span> Rafsan Alam. Built with HTML, CSS &amp; JavaScript.</p>
-  </footer>
+        <svg class="orbit" viewBox="0 0 64 64" aria-hidden="true">
+          <g fill="none" stroke="#e0913f" stroke-opacity=".45">
+            <circle cx="32" cy="32" r="28" stroke-dasharray="2 5"/>
+            <circle cx="32" cy="32" r="16" stroke-dasharray="1 4"/>
+          </g>
+          <circle r="3.5" fill="#e0913f">
+            <animateMotion dur="9s" repeatCount="indefinite" path="M32 4a28 28 0 1 1 0 56a28 28 0 1 1 0-56"/>
+          </circle>
+          <circle r="2.5" fill="#e9e1d6">
+            <animateMotion dur="5s" repeatCount="indefinite" path="M32 16a16 16 0 1 0 0 32a16 16 0 1 0 0-32"/>
+          </circle>
+        </svg>
+      </article>
 
-  <script src="script.js"></script>
+      <aside class="aside">
+        <section>
+          <div class="label">Exploring</div>
+          <ul class="dots star" id="interests"></ul>
+        </section>
+        <section>
+          <div class="label">Toolkit</div>
+          <div class="chips" id="skills"></div>
+        </section>
+        <section>
+          <div class="label">Away From the Keyboard</div>
+          <ul class="dots" id="offline"></ul>
+        </section>
+        <section>
+          <div class="label">Based In</div>
+          <div class="place" id="location"></div>
+        </section>
+      </aside>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section class="page" id="projects">
+    <div class="page-head">
+      <h2>Projects</h2>
+      <p>Things I've built while learning how systems work behind the scenes.</p>
+    </div>
+    <div class="cards" id="project-cards"></div>
+  </section>
+
+  <!-- BLOG -->
+  <section class="page" id="blog">
+    <div class="page-head">
+      <h2>Blog</h2>
+      <p>Notes on backend systems, security, and what I'm learning along the way.</p>
+    </div>
+    <div id="blog-list"></div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="page" id="contact">
+    <div class="page-head">
+      <h2>Let's work together</h2>
+      <p id="contact-blurb"></p>
+    </div>
+    <ul class="contact-lines" id="contact-lines"></ul>
+    <div class="links" id="links"></div>
+  </section>
+</main>
+
+<div class="floor" id="floor" aria-hidden="true">
+  <div class="cable" id="cable"></div>
+  <div class="floor-packet"></div>
+  <div class="floor-inner">
+    <div class="rack" id="rack">
+      <span class="node-label">web-01</span>
+      <div class="unit"><span class="vents"></span><span class="led"></span></div>
+      <div class="unit"><span class="vents"></span><span class="led"></span></div>
+      <div class="unit"><span class="vents"></span><span class="led"></span></div>
+      <div class="unit"><span class="fan"></span><span class="vents" style="width:22px"></span></div>
+    </div>
+    <div class="term">
+      <div class="term-dots"><i></i><i></i><i></i></div>
+      <div>$ <span class="typed">curl rafsan.dev</span><span class="cursor"></span></div>
+      <div class="t2">→ 200 OK</div>
+      <div class="t3">Request served. Thanks for reading.</div>
+    </div>
+    <div class="router" id="router">
+      <span class="node-label">gateway</span>
+      <span class="led"></span><span class="led"></span><span class="led"></span>
+    </div>
+    <div class="rack" id="rack2">
+      <span class="node-label">db-01</span>
+      <div class="unit"><span class="vents"></span><span class="led"></span></div>
+      <div class="unit"><span class="vents"></span><span class="led"></span></div>
+      <div class="unit"><span class="vents"></span><span class="led"></span></div>
+      <div class="unit"><span class="vents" style="width:22px"></span><span class="fan"></span></div>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <div class="footer-inner">
+    <span id="copyright"></span>
+    <div class="footer-links" id="footer-links"></div>
+  </div>
+</footer>
+
+<script>
+/* ============================================================
+   EDIT EVERYTHING HERE — all site content lives in this object.
+   ============================================================ */
+const SITE = {
+  name: "Rafsan Alam",
+  photo: "images/rafsan.jpg",
+  role: "Backend developer · CSE @ SUST",
+  tagline: "I like learning how systems work behind the scenes.",
+  // Wrap words in **double asterisks** to highlight them.
+  intro: [
+    "I'm a Computer Science & Engineering student at Shahjalal University of Science and Technology (SUST), and a problem solver who loves building reliable, efficient systems.",
+    "My current interests are **backend development**, **cybersecurity**, and **networking**: exploring security challenges, understanding what happens under the hood, and turning that into applications that hold up. I'm open to new opportunities and collaborations."
+  ],
+  building: [
+    { name: "Night Watch", desc: "A real-time bank fraud rule engine that compiles plain-English rules.", url: "https://github.com/rafsan0079/night-watch-fraud-engine" },
+    { name: "Calculator", desc: "A native macOS calculator with frosted-glass buttons and a live equation line.", url: "https://github.com/rafsan0079/Calculator" },
+    { name: "Todo Backend", desc: "A REST API with sign-up, login, hashed passwords and JWT-protected routes.", url: "https://github.com/rafsan0079/BACKEND_1" }
+  ],
+  projects: [
+    { name: "Night Watch Fraud Engine", status: "In progress", desc: "Real-time bank fraud rule engine: rules written in plain English are compiled by an offline parser, with strict event ordering, idempotent events and a race-free ledger.", tags: ["Python", "Rule engine", "Fintech"], url: "https://github.com/rafsan0079/night-watch-fraud-engine" },
+    { name: "Calculator", status: "Shipped", desc: "A native macOS calculator with a photo background, frosted-glass buttons, a live equation line and full keyboard support.", tags: ["Swift", "SwiftUI", "macOS"], url: "https://github.com/rafsan0079/Calculator" },
+    { name: "Todo App Backend", status: "Shipped", desc: "A REST API for a todo app with user sign-up and login, hashed passwords, JWT-protected routes and a SQL database.", tags: ["Node.js", "Express", "JWT", "SQLite"], url: "https://github.com/rafsan0079/BACKEND_1" },
+    { name: "Intro to Backend", status: "Learning", desc: "A beginner REST API with user auth (register, login, logout) using bcrypt, and full CRUD for posts.", tags: ["Node.js", "Express", "MongoDB"], url: "https://github.com/rafsan0079/intro-to-backend" },
+    { name: "Codeforces Practice", status: "Ongoing", desc: "My competitive programming solutions from Codeforces.", tags: ["C++", "Algorithms"], url: "https://github.com/rafsan0079/Codeforces_prac" }
+  ],
+  interests: ["Backend development", "Cybersecurity", "Networking", "Problem solving"],
+  skills: ["Python", "JavaScript", "TypeScript", "Node.js", "Express", "SQL", "MongoDB", "C++", "React", "HTML", "CSS", "Git"],
+  offline: ["Traveling", "Watching movies", "Exploring new things", "Geopolitics"],
+  location: "Dhaka, Bangladesh",
+  // Blog posts, newest first. Example:
+  // { title: "How I built a fraud rule engine", summary: "One-line summary.", date: "2026-12-20", url: "https://..." }
+  posts: [],
+  contactBlurb: "Have a project in mind or just want to say hi? Reach out and I'll get back to you as soon as I can.",
+  email: "rafsanalam09@gmail.com",
+  links: [
+    { label: "GitHub", url: "https://github.com/rafsan0079" },
+    { label: "LinkedIn", url: "https://www.linkedin.com/in/rafsan-alam-4b5428221/" },
+    { label: "Facebook", url: "https://www.facebook.com/rafsan.alam.31/" }
+  ]
+};
+
+const PAGES = [["home", "Home"], ["projects", "Projects"], ["blog", "Blog"], ["contact", "Contact"]];
+
+/* ---------- rendering ---------- */
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c]));
+const rich = s => esc(s).replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>");
+const ext = url => url.startsWith("http") ? ' target="_blank" rel="noopener"' : "";
+const items = list => list.map(x => `<li>${esc(x)}</li>`).join("");
+
+document.title = SITE.name;
+$("nav").innerHTML = PAGES.map(([id, label]) => `<a href="#${id}" data-page="${id}">${label}</a>`).join("");
+$("avatar").src = SITE.photo;
+$("avatar").alt = `Photo of ${SITE.name}`;
+$("name").textContent = SITE.name;
+$("role").textContent = SITE.role;
+$("tagline").textContent = SITE.tagline;
+$("intro").innerHTML = SITE.intro.map(p => `<p>${rich(p)}</p>`).join("");
+$("building").innerHTML = SITE.building.map(b =>
+  `<li><a class="name" href="${esc(b.url)}"${ext(b.url)}>${esc(b.name)}</a><span class="desc">${esc(b.desc)}</span></li>`).join("");
+$("interests").innerHTML = items(SITE.interests);
+$("skills").innerHTML = SITE.skills.map(s => `<span class="tag">${esc(s)}</span>`).join("");
+$("offline").innerHTML = items(SITE.offline);
+$("location").textContent = SITE.location;
+$("project-cards").innerHTML = SITE.projects.map(p => `
+  <a class="card" href="${esc(p.url)}"${ext(p.url)}>
+    <div class="card-top"><span class="status">${esc(p.status)}</span><span class="arrow">↗</span></div>
+    <h3>${esc(p.name)}</h3>
+    <p>${esc(p.desc)}</p>
+    <div class="tags">${p.tags.map(t => `<span class="tag">${esc(t)}</span>`).join("")}</div>
+  </a>`).join("");
+$("contact-blurb").textContent = SITE.contactBlurb;
+$("contact-lines").innerHTML =
+  `<li><span>Email</span><a href="mailto:${esc(SITE.email)}">${esc(SITE.email)}</a></li>` +
+  `<li><span>Location</span>${esc(SITE.location)}</li>`;
+$("links").innerHTML = SITE.links.map(l => `<a href="${esc(l.url)}"${ext(l.url)}>${esc(l.label)}</a>`).join("");
+$("copyright").textContent = `© ${new Date().getFullYear()} ${SITE.name}`;
+$("footer-links").innerHTML = SITE.links
+  .filter(l => ["GitHub", "LinkedIn"].includes(l.label))
+  .map(l => `<a href="${esc(l.url)}"${ext(l.url)}>${esc(l.label)}</a>`).join("");
+$("blog-list").innerHTML = SITE.posts.length
+  ? `<ul class="posts">${SITE.posts.map(p => `
+      <li><a href="${esc(p.url)}"${ext(p.url)}>
+        <span><span class="pt">${esc(p.title)}</span><span class="ps">${esc(p.summary)}</span></span>
+        <span class="pd">${new Date(p.date).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" })}</span>
+      </a></li>`).join("")}</ul>`
+  : `<div class="empty"><div class="label">First posts coming soon</div>
+      <p>I'll be writing here about backend development, cybersecurity, networking, and the problems I solve along the way.</p></div>`;
+
+/* ---------- hash routing ---------- */
+function show() {
+  const id = location.hash.slice(1) || "home";
+  const target = PAGES.some(([p]) => p === id) ? id : "home";
+  document.querySelectorAll(".page").forEach(s => s.classList.toggle("active", s.id === target));
+  document.querySelectorAll("nav a").forEach(a => {
+    if (a.dataset.page === target) a.setAttribute("aria-current", "page");
+    else a.removeAttribute("aria-current");
+  });
+  requestAnimationFrame(() => window.scrollTo(0, 0));
+}
+addEventListener("hashchange", show);
+show();
+
+/* ---------- packet-on-a-wire scroll progress ---------- */
+const wire = $("wire"), floor = $("floor"), cable = $("cable"), rack = $("rack");
+const WIRE_X = 31; // centre of the fixed wire (left: 30px, width: 2px)
+let ticking = false, played = false, autoTimer = null;
+
+// Lay the floor cable: wire → web-01 → (behind the terminal) → gateway → db-01.
+// On narrow screens the gateway and db-01 are hidden and the cable stops at web-01.
+const rack2 = $("rack2"), router = $("router");
+function layoutFloor(wireOn) {
+  const fx = floor.getBoundingClientRect().left;
+  const box = el => el.getBoundingClientRect();
+  const start = wireOn ? WIRE_X - fx : 0;
+  const r1 = box(rack).left - fx - 4;
+  const hasNet = rack2.offsetParent !== null;
+  const r1out = hasNet ? box(rack).right - fx : r1;
+  const end = hasNet ? box(rack2).left - fx - 4 : r1;
+  const len = Math.max(1, end - start);
+  const routerX = hasNet ? box(router).left + box(router).width / 2 - fx : end;
+  const set = (k, v) => floor.style.setProperty(k, v);
+  cable.style.left = start + "px";
+  cable.style.width = len + "px";
+  set("--from", start + "px");
+  set("--r1", r1 + "px");
+  set("--r1out", r1out + "px");
+  set("--to", end + "px");
+  set("--mid", ((r1 - start) / len * 100).toFixed(2) + "%");
+  set("--leg2", hasNet ? "1" : "0");
+  // The packet leaves web-01 at 2.34s and reaches db-01 at 3.6s; light the gateway as it passes.
+  const tRouter = hasNet ? 2.34 + 1.26 * (routerX - r1out) / Math.max(1, end - r1out) : 0;
+  set("--t-router", tRouter.toFixed(2) + "s");
+}
+
+// The packet hands off to the floor cable, then the rack serves the request.
+function play() {
+  if (played) return;
+  played = true;
+  floor.classList.add("live");
+}
+
+function updateWire() {
+  ticking = false;
+  const wireOn = getComputedStyle(wire).display !== "none";
+  layoutFloor(wireOn);
+
+  // When the floor is on screen, stretch the wire down so it meets the cable.
+  const cableY = cable.getBoundingClientRect().top + 1;
+  const floorOnScreen = cableY < innerHeight - 4;
+  wire.style.bottom = Math.min(innerHeight - 180, Math.max(36, innerHeight - cableY)) + "px";
+
+  const max = document.documentElement.scrollHeight - innerHeight;
+  if (max > 80) {
+    clearTimeout(autoTimer); autoTimer = null;
+    wire.classList.remove("auto");
+    const p = Math.min(1, Math.max(0, scrollY / max));
+    wire.style.setProperty("--p", p.toFixed(4));
+    const arrived = p > 0.995 && floorOnScreen;
+    wire.classList.toggle("arrived", arrived);
+    if (arrived || (!wireOn && floorOnScreen && p > 0.9)) play();
+  } else if (!autoTimer && !wire.classList.contains("arrived")) {
+    // Page too short to scroll: send the packet down on its own.
+    wire.classList.add("auto");
+    wire.style.setProperty("--p", "1");
+    autoTimer = setTimeout(() => { wire.classList.add("arrived"); play(); }, wireOn ? 1250 : 300);
+  }
+}
+const queueWire = () => { if (!ticking) { ticking = true; requestAnimationFrame(updateWire); } };
+addEventListener("scroll", queueWire, { passive: true });
+addEventListener("resize", queueWire);
+addEventListener("load", queueWire);
+addEventListener("hashchange", () => setTimeout(queueWire, 50));
+updateWire();
+</script>
 </body>
 </html>
