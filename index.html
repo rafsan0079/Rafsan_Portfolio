@@ -58,7 +58,8 @@
   nav a:hover { color: var(--text); }
   nav a[aria-current="page"] { color: #fff4e9; background: var(--accent-soft); }
   @media (max-width: 520px) {
-    nav { gap: 6px; justify-content: center; }
+    nav { gap: 2px; justify-content: center; }
+    nav a { font-size: 15px; padding: 8px 9px; }
     nav a:first-child { margin-left: 0; }
   }
 
@@ -338,11 +339,67 @@
     mask-image: linear-gradient(to bottom, transparent 0%, #000 35%);
   }
   @media (max-width: 760px) { .campus { height: 60vh; opacity: .1; } }
+
+  /* SUST gate line art, fixed lower left */
+  .gate {
+    position: fixed; z-index: 0; left: 0; bottom: 0;
+    width: min(62vw, 940px); height: auto; opacity: .3; pointer-events: none;
+    -webkit-mask-image: linear-gradient(to left, transparent 0%, #000 18%), linear-gradient(to bottom, transparent 0%, #000 22%);
+    mask-image: linear-gradient(to left, transparent 0%, #000 18%), linear-gradient(to bottom, transparent 0%, #000 22%);
+    -webkit-mask-composite: source-in; mask-composite: intersect;
+  }
+  @media (max-width: 760px) { .gate { width: 90vw; opacity: .14; } }
+
+  /* Fun */
+  .stage {
+    max-width: 760px; border: 1px solid var(--line); border-radius: 12px; overflow: hidden;
+    background: radial-gradient(ellipse at 50% 0%, rgba(224,145,63,.16), transparent 60%), var(--bg-2);
+  }
+  .stage svg { display: block; width: 100%; height: auto; }
+  .stage-bar {
+    display: flex; justify-content: flex-end; align-items: center; gap: 10px;
+    padding: 12px 18px; border-top: 1px solid var(--line); font: 500 13px var(--mono); color: var(--muted);
+  }
+  .stage-bar button {
+    font: 500 13px var(--mono); color: var(--text); background: transparent; cursor: pointer;
+    border: 1px solid var(--line); border-radius: 8px; padding: 6px 12px; transition: border-color .15s, color .15s;
+  }
+  .stage-bar button:hover { border-color: var(--accent); color: var(--accent); }
+
+  .cat .bounce { animation: bounce .5s ease-in-out infinite alternate; }
+  .cat .sway   { transform-origin: 0 0; animation: sway 1s ease-in-out infinite alternate; }
+  .cat .head   { transform-origin: 0 -150px; animation: tilt 1s ease-in-out infinite alternate; }
+  .cat .arm-l  { transform-origin: -42px -112px; animation: arm-l 1s ease-in-out infinite alternate; }
+  .cat .arm-r  { transform-origin: 42px -112px; animation: arm-r 1s ease-in-out infinite alternate; }
+  .cat .tail   { transform-origin: 46px -40px; animation: tail .5s ease-in-out infinite alternate; }
+  .cat .leg-l  { animation: step .5s ease-in-out infinite alternate; }
+  .cat .leg-r  { animation: step .5s ease-in-out infinite alternate-reverse; }
+  .cat-b .sway, .cat-b .head, .cat-b .arm-l, .cat-b .arm-r { animation-delay: -1s; animation-direction: alternate-reverse; }
+  @keyframes bounce { from { transform: translateY(0); } to { transform: translateY(-14px); } }
+  @keyframes sway   { from { transform: rotate(-7deg); } to { transform: rotate(7deg); } }
+  @keyframes tilt   { from { transform: rotate(9deg); } to { transform: rotate(-9deg); } }
+  @keyframes arm-l  { from { transform: rotate(-35deg); } to { transform: rotate(25deg); } }
+  @keyframes arm-r  { from { transform: rotate(-25deg); } to { transform: rotate(35deg); } }
+  @keyframes tail   { from { transform: rotate(-14deg); } to { transform: rotate(18deg); } }
+  @keyframes step   { from { transform: translateY(0); } to { transform: translateY(-8px); } }
+
+  .tile { animation: flash 2s steps(1) infinite; }
+  @keyframes flash { 0% { fill-opacity: .5; } 25% { fill-opacity: .12; } 50% { fill-opacity: .3; } 75% { fill-opacity: .08; } }
+  .ball { transform-origin: 320px 46px; animation: spin 4s linear infinite; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .ray { transform-origin: 320px 46px; animation: rays 2s ease-in-out infinite alternate; }
+  @keyframes rays { from { opacity: .15; transform: rotate(-12deg); } to { opacity: .4; transform: rotate(12deg); } }
+  .note { animation: rise 3s ease-out infinite; opacity: 0; }
+  @keyframes rise { 0% { opacity: 0; transform: translateY(0); } 20% { opacity: .9; } 100% { opacity: 0; transform: translateY(-110px); } }
+
+  .stage.paused *, .stage.paused { animation-play-state: paused !important; }
+  @media (prefers-reduced-motion: reduce) { .stage * { animation-play-state: paused !important; } }
 </style>
 </head>
 <body>
 
 <img class="campus" src="images/iict-campus.svg" alt="" aria-hidden="true" />
+<img class="gate" src="images/sust-gate.svg" alt="" aria-hidden="true" />
 
 <div class="wire" id="wire" aria-hidden="true">
   <div class="wire-trail"></div>
@@ -426,6 +483,21 @@
     <div id="blog-list"></div>
   </section>
 
+
+  <!-- FUN -->
+  <section class="page" id="fun">
+    <div class="page-head">
+      <h2>Fun</h2>
+    </div>
+    <div class="stage" id="stage">
+      <svg viewBox="0 0 640 380" role="img" aria-label="Two cartoon cats dancing under a disco ball" id="dance"></svg>
+      <div class="stage-bar">
+        <button type="button" id="music-toggle" aria-pressed="false">▶ Play music</button>
+        <button type="button" id="dance-toggle">Pause dance</button>
+      </div>
+    </div>
+  </section>
+
   <!-- CONTACT -->
   <section class="page" id="contact">
     <div class="page-head">
@@ -502,7 +574,7 @@ const SITE = {
     { name: "Codeforces Practice", status: "Ongoing", desc: "My competitive programming solutions from Codeforces.", tags: ["C++", "Algorithms"], url: "https://github.com/rafsan0079/Codeforces_prac" }
   ],
   interests: ["Backend development", "Cybersecurity", "Networking", "Problem solving"],
-  skills: ["Python", "JavaScript", "TypeScript", "Node.js", "Express", "SQL", "MongoDB", "C++", "React", "HTML", "CSS", "Git"],
+  skills: ["Python", "JavaScript", "TypeScript", "Node.js", "Express", "SQL", "MongoDB", "C++", "React", "HTML", "CSS", "Git", "Docker", "OpenCV"],
   offline: ["Traveling", "Watching movies", "Exploring new things", "Geopolitics"],
   location: "Dhaka, Bangladesh",
   // Blog posts, newest first. Example:
@@ -517,7 +589,7 @@ const SITE = {
   ]
 };
 
-const PAGES = [["home", "Home"], ["projects", "Projects"], ["blog", "Blog"], ["contact", "Contact"]];
+const PAGES = [["home", "Home"], ["projects", "Projects"], ["blog", "Blog"], ["fun", "Fun"], ["contact", "Contact"]];
 
 /* ---------- rendering ---------- */
 const $ = id => document.getElementById(id);
@@ -564,6 +636,134 @@ $("blog-list").innerHTML = SITE.posts.length
       </a></li>`).join("")}</ul>`
   : `<div class="empty"><div class="label">First posts coming soon</div>
       <p>I'll be writing here about backend development, cybersecurity, networking, and the problems I solve along the way.</p></div>`;
+
+// Fun: two dancing cats (drawn in SVG, animated with CSS)
+function cat(cls, x, flip, c) {
+  const o = "#1b1612";
+  const limb = (d, w) => `<path d="${d}" stroke="${o}" stroke-width="${w + 6}" stroke-linecap="round" fill="none"/>` +
+                         `<path d="${d}" stroke="${c.body}" stroke-width="${w}" stroke-linecap="round" fill="none"/>`;
+  return `<g transform="translate(${x} 330) scale(${flip ? -1 : 1} 1)"><g class="cat ${cls}"><g class="bounce"><g class="sway">
+    <g class="tail">${limb("M46 -40 C96 -40 112 -92 92 -132", 16)}
+      <path d="M100 -112 C104 -122 100 -128 94 -132" stroke="${c.stripe}" stroke-width="10" stroke-linecap="round" fill="none"/></g>
+    <g class="leg-l">${limb("M-22 -40 L-22 -6", 22)}<ellipse cx="-24" cy="-4" rx="17" ry="8" fill="${c.body}" stroke="${o}" stroke-width="3"/></g>
+    <g class="leg-r">${limb("M22 -40 L22 -6", 22)}<ellipse cx="24" cy="-4" rx="17" ry="8" fill="${c.body}" stroke="${o}" stroke-width="3"/></g>
+    <path d="M0 -150 C45 -150 62 -95 60 -60 C58 -25 35 -18 0 -18 C-35 -18 -58 -25 -60 -60 C-62 -95 -45 -150 0 -150Z" fill="${c.body}" stroke="${o}" stroke-width="3"/>
+    <ellipse cx="0" cy="-64" rx="33" ry="38" fill="${c.belly}"/>
+    <path d="M-58 -92 q14 3 20 -4 M-60 -70 q15 3 22 -4 M58 -92 q-14 3 -20 -4 M60 -70 q-15 3 -22 -4" stroke="${c.stripe}" stroke-width="5" stroke-linecap="round" fill="none"/>
+    <g class="arm-l">${limb("M-42 -112 L-92 -170", 17)}<circle cx="-94" cy="-173" r="12" fill="${c.body}" stroke="${o}" stroke-width="3"/></g>
+    <g class="arm-r">${limb("M42 -112 L92 -170", 17)}<circle cx="94" cy="-173" r="12" fill="${c.body}" stroke="${o}" stroke-width="3"/></g>
+    <g class="head">
+      <path d="M-50 -212 L-46 -266 L-10 -234Z M50 -212 L46 -266 L10 -234Z" fill="${c.body}" stroke="${o}" stroke-width="3" stroke-linejoin="round"/>
+      <path d="M-42 -222 L-40 -252 L-22 -235Z M42 -222 L40 -252 L22 -235Z" fill="#e8a3a0"/>
+      <ellipse cx="0" cy="-190" rx="58" ry="50" fill="${c.body}" stroke="${o}" stroke-width="3"/>
+      <path d="M-10 -236 v13 M0 -239 v16 M10 -236 v13" stroke="${c.stripe}" stroke-width="5" stroke-linecap="round"/>
+      <path d="M-32 -195 q10 -13 20 0 M12 -195 q10 -13 20 0" stroke="${o}" stroke-width="4" stroke-linecap="round" fill="none"/>
+      <ellipse cx="-36" cy="-174" rx="9" ry="5" fill="#e8a3a0" opacity=".6"/><ellipse cx="36" cy="-174" rx="9" ry="5" fill="#e8a3a0" opacity=".6"/>
+      <path d="M-6 -184 h12 l-6 7z" fill="#d9776f"/>
+      <path d="M-11 -172 q5.5 7 11 0 q5.5 7 11 0" stroke="${o}" stroke-width="3" stroke-linecap="round" fill="none"/>
+      <path d="M-26 -180 l-34 -6 M-26 -175 l-34 4 M26 -180 l34 -6 M26 -175 l34 4" stroke="${o}" stroke-width="2" stroke-linecap="round" opacity=".7"/>
+    </g>
+  </g></g></g></g>`;
+}
+(function drawDance() {
+  const tiles = Array.from({ length: 8 }, (_, i) =>
+    `<rect class="tile" x="${i * 80}" y="330" width="80" height="50" fill="#e0913f" style="animation-delay:${-(i % 4) * .5}s"/>`).join("");
+  const notes = [[150, "♪", 0], [500, "♫", 1], [260, "♫", 2], [400, "♪", .5], [560, "♪", 2.5], [80, "♫", 1.5]]
+    .map(([x, n, d]) => `<text class="note" x="${x}" y="230" font-size="26" fill="#e0913f" style="animation-delay:${d}s">${n}</text>`).join("");
+  $("dance").innerHTML = `
+    <g class="ray" fill="#e0913f"><path d="M320 46 L170 330 H230Z M320 46 L410 330 H470Z" opacity=".5"/></g>
+    <line x1="320" y1="0" x2="320" y2="24" stroke="#a3968a" stroke-width="2"/>
+    <g class="ball"><circle cx="320" cy="46" r="22" fill="#3a3029" stroke="#a3968a" stroke-width="2"/>
+      <path d="M298 46 H342 M301 35 H339 M301 57 H339 M320 24 V68 M309 26 Q303 46 309 66 M331 26 Q337 46 331 66" stroke="#a3968a" stroke-width="1.2" fill="none"/>
+      <circle cx="312" cy="38" r="3" fill="#fff4e9"/></g>
+    ${tiles}<line x1="0" y1="330" x2="640" y2="330" stroke="#3a3029" stroke-width="2"/>
+    ${notes}
+    ${cat("cat-a", 215, true, { body: "#e0913f", stripe: "#a65f22", belly: "#f4c890" })}
+    ${cat("cat-b", 425, false, { body: "#d2c6b8", stripe: "#857868", belly: "#efe7dc" })}`;
+  $("dance-toggle").addEventListener("click", e => {
+    const p = $("stage").classList.toggle("paused");
+    e.target.textContent = p ? "Resume dance" : "Pause dance";
+  });
+})();
+
+// Fun: an original chiptune loop made live with the Web Audio API (no audio file).
+// 120 bpm, 4 bars (C – Am – F – G), 16 steps per bar; each beat matches one cat bounce.
+const chip = (() => {
+  const STEP = 0.125;                       // a 16th note at 120 bpm
+  const n = s => 440 * 2 ** ((({ C: -9, D: -7, E: -5, F: -4, G: -2, A: 0, B: 2 })[s[0]] + (s.length > 2 ? 1 : 0) + (+s.at(-1) - 4) * 12) / 12);
+  // lead melody: [step, note, length in steps]
+  const LEAD = [
+    [0, "E5", 2], [2, "G5", 2], [4, "C6", 3], [8, "B5", 1], [9, "A5", 1], [10, "G5", 2], [12, "E5", 2], [14, "G5", 2],
+    [16, "A5", 2], [18, "C6", 2], [20, "E6", 3], [24, "D6", 2], [26, "C6", 2], [28, "A5", 4],
+    [32, "F5", 2], [34, "A5", 2], [36, "C6", 3], [40, "D6", 1], [41, "C6", 1], [42, "A5", 2], [44, "F5", 2], [46, "A5", 2],
+    [48, "G5", 2], [50, "B5", 2], [52, "D6", 2], [54, "B5", 2], [56, "G5", 2], [58, "A5", 2], [60, "B5", 4],
+  ];
+  const CHORDS = [["C3", "C4", "E4", "G4"], ["A2", "A3", "C4", "E4"], ["F2", "F3", "A3", "C4"], ["G2", "G3", "B3", "D4"]];
+  let ctx, master, noise, timer, step = 0, next = 0, playing = false;
+
+  function tone(type, freq, t, len, vol, slideTo) {
+    const o = ctx.createOscillator(), g = ctx.createGain();
+    o.type = type; o.frequency.setValueAtTime(freq, t);
+    if (slideTo) o.frequency.exponentialRampToValueAtTime(slideTo, t + len);
+    g.gain.setValueAtTime(vol, t);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + len);
+    o.connect(g).connect(master); o.start(t); o.stop(t + len + 0.02);
+  }
+  function hit(t, len, vol, hp) {
+    const s = ctx.createBufferSource(), f = ctx.createBiquadFilter(), g = ctx.createGain();
+    s.buffer = noise; f.type = "highpass"; f.frequency.value = hp;
+    g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(0.0001, t + len);
+    s.connect(f).connect(g).connect(master); s.start(t); s.stop(t + len + 0.02);
+  }
+  function schedule(i, t) {
+    const bar = Math.floor(i / 16) % 4, s = i % 16, ch = CHORDS[bar];
+    if (s % 4 === 0) tone("sine", 150, t, 0.18, 0.9, 45);                 // kick on every beat
+    if (s === 4 || s === 12) hit(t, 0.14, 0.35, 1500);                    // snare on 2 and 4
+    if (s % 4 === 2) hit(t, 0.04, 0.12, 7000);                            // hi-hat off-beat
+    if (s % 2 === 0) tone("triangle", n(s % 4 === 0 ? ch[0] : ch[1]), t, STEP * 1.8, 0.35); // bouncing bass
+    tone("square", n(ch[1 + (s % 3)]) * 2, t, STEP * 0.8, 0.035);         // quiet 16th arpeggio
+    for (const [at, note, len] of LEAD) if (at === i % 64) tone("square", n(note), t, STEP * len * 0.95, 0.09);
+  }
+  function tick() {
+    while (next < ctx.currentTime + 0.12) { schedule(step, next); step++; next += STEP; }
+  }
+  return {
+    get playing() { return playing; },
+    start() {
+      if (!ctx) {
+        ctx = new (window.AudioContext || window.webkitAudioContext)();
+        master = ctx.createGain(); master.connect(ctx.destination);
+        noise = ctx.createBuffer(1, ctx.sampleRate * 0.5, ctx.sampleRate);
+        const d = noise.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+      }
+      ctx.resume();
+      master.gain.cancelScheduledValues(ctx.currentTime);
+      master.gain.setValueAtTime(0.22, ctx.currentTime);
+      step = 0; next = ctx.currentTime + 0.06; playing = true;
+      tick(); timer = setInterval(tick, 25);
+      return 0.06;                                                          // seconds until beat one
+    },
+    stop() {
+      if (!playing) return;
+      playing = false; clearInterval(timer);
+      master.gain.setTargetAtTime(0, ctx.currentTime, 0.03);
+      setTimeout(() => !playing && ctx.suspend(), 300);
+    },
+  };
+})();
+
+const musicBtn = $("music-toggle");
+function setMusic(on) {
+  if (on) {
+    const lead = chip.start();
+    // restart the dance so every bounce lands on the beat
+    setTimeout(() => $("stage").getAnimations({ subtree: true }).forEach(a => { a.currentTime = 0; }), lead * 1000);
+  } else chip.stop();
+  musicBtn.textContent = on ? "■ Stop music" : "▶ Play music";
+  musicBtn.setAttribute("aria-pressed", on);
+}
+musicBtn.addEventListener("click", () => setMusic(!chip.playing));
+addEventListener("hashchange", () => { if (location.hash !== "#fun" && chip.playing) setMusic(false); });
 
 /* ---------- hash routing ---------- */
 function show() {
