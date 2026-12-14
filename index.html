@@ -338,11 +338,22 @@
     mask-image: linear-gradient(to bottom, transparent 0%, #000 35%);
   }
   @media (max-width: 760px) { .campus { height: 60vh; opacity: .1; } }
+
+  /* SUST gate line art, fixed lower left */
+  .gate {
+    position: fixed; z-index: 0; left: 0; bottom: 0;
+    width: min(62vw, 940px); height: auto; opacity: .3; pointer-events: none;
+    -webkit-mask-image: linear-gradient(to left, transparent 0%, #000 18%), linear-gradient(to bottom, transparent 0%, #000 22%);
+    mask-image: linear-gradient(to left, transparent 0%, #000 18%), linear-gradient(to bottom, transparent 0%, #000 22%);
+    -webkit-mask-composite: source-in; mask-composite: intersect;
+  }
+  @media (max-width: 760px) { .gate { width: 90vw; opacity: .14; } }
 </style>
 </head>
 <body>
 
 <img class="campus" src="images/iict-campus.svg" alt="" aria-hidden="true" />
+<img class="gate" src="images/sust-gate.svg" alt="" aria-hidden="true" />
 
 <div class="wire" id="wire" aria-hidden="true">
   <div class="wire-trail"></div>
@@ -502,7 +513,7 @@ const SITE = {
     { name: "Codeforces Practice", status: "Ongoing", desc: "My competitive programming solutions from Codeforces.", tags: ["C++", "Algorithms"], url: "https://github.com/rafsan0079/Codeforces_prac" }
   ],
   interests: ["Backend development", "Cybersecurity", "Networking", "Problem solving"],
-  skills: ["Python", "JavaScript", "TypeScript", "Node.js", "Express", "SQL", "MongoDB", "C++", "React", "HTML", "CSS", "Git"],
+  skills: ["Python", "JavaScript", "TypeScript", "Node.js", "Express", "SQL", "MongoDB", "C++", "React", "HTML", "CSS", "Git", "Docker", "OpenCV"],
   offline: ["Traveling", "Watching movies", "Exploring new things", "Geopolitics"],
   location: "Dhaka, Bangladesh",
   // Blog posts, newest first. Example:
